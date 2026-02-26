@@ -1,0 +1,72 @@
+version: "3.8"
+
+services:
+  typesense-1:
+    image: typesense/typesense:latest
+    hostname: typesense-1
+    volumes:
+      - /var/lib/typesense-data-1/:/data
+      - ./nodes:/nodes
+    ports:
+      - 7108:7108
+      - 7107:7107
+    command: ["--peering-subnet","10.11.0.0/16","--data-dir", "/data","--api-key", "xyz","--nodes","/nodes","--peering-port","7107","--api-port","7108","--enable-cors","--cluster-name","my-cluster"]
+    deploy:
+      replicas: 1
+      labels:
+        feature.description: "typesense-1"
+      restart_policy:
+        condition: any
+      placement:
+        constraints: [node.labels.typesense-node == node1]
+    networks:
+      - ts_net
+
+  typesense-2:
+    image: typesense/typesense:latest
+    hostname: typesense-2
+    volumes:
+      - /var/lib/typesense-data-2/:/data
+      - ./nodes:/nodes
+    ports:
+      - 8108:8108
+      - 8107:8107
+    command: ["--peering-subnet","10.11.0.0/16","--data-dir", "/data","--api-key", "xyz","--nodes","/nodes","--peering-port","8107","--api-port","8108","--enable-cors","--cluster-name","my-cluster"]
+    deploy:
+      replicas: 1
+      labels:
+        feature.description: "typesense-2"
+      restart_policy:
+        condition: any
+      placement:
+        constraints: [node.labels.typesense-node == node2]
+    networks:
+      - ts_net
+
+  typesense-3:
+    image: typesense/typesense:latest
+    hostname: typesense-3
+    volumes:
+      - /var/lib/typesense-data-3/:/data
+      - ./nodes:/nodes
+    ports:
+      - 9108:9108
+      - 9107:9107
+    command: ["--peering-subnet","10.11.0.0/16","--data-dir", "/data","--api-key", "xyz","--nodes","/nodes","--peering-port","9107","--api-port","9108","--enable-cors","--cluster-name","my-cluster"]
+    deploy:
+      replicas: 1
+      labels:
+        feature.description: "typesense-3"
+      restart_policy:
+        condition: any
+      placement:
+        constraints: [node.labels.typesense-node == node3]
+    networks:
+      - ts_net
+
+networks:
+  ts_net:
+    driver: overlay
+    ipam:
+      config:
+        - subnet: 10.11.0.0/16

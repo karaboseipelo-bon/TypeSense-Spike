@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  typesense1:
+    image: typesense/typesense:29.0
+    restart: always
+    container_name: typesense1
+    ports:
+      - "8108:8108"
+      - "8107:8107"
+    volumes:
+      - typesense-data-1:/data
+      - ./analytics1:/data/analytics
+      - ./nodes.json:/nodes.json
+    command: ["--data-dir=/data", "--api-key=xyz", "--nodes=/nodes.json", "--api-port=8108", "--peering-port=8107", "--enable-cors", "--cluster-name=my-cluster", "--enable-search-analytics", "--analytics-dir=/data/analytics", "--analytics-flush-interval=60"]
+
+  typesense2:
+    image: typesense/typesense:29.0
+    restart: always
+    container_name: typesense2
+    ports:
+      - "8208:8108"
+      - "8207:8107"
+    volumes:
+      - typesense-data-2:/data
+      - ./analytics2:/data/analytics
+      - ./nodes.json:/nodes.json
+    command: ["--data-dir=/data", "--api-key=xyz", "--nodes=/nodes.json", "--api-port=8108", "--peering-port=8107", "--enable-cors", "--cluster-name=my-cluster", "--enable-search-analytics", "--analytics-dir=/data/analytics", "--analytics-flush-interval=60"]
+
+  typesense3:
+    image: typesense/typesense:29.0
+    restart: always
+    container_name: typesense3
+    ports:
+      - "8308:8108"
+      - "8307:8107"
+    volumes:
+      - typesense-data-3:/data
+      - ./analytics3:/data/analytics
+      - ./nodes.json:/nodes.json
+    command: ["--data-dir=/data", "--api-key=xyz", "--nodes=/nodes.json", "--api-port=8108", "--peering-port=8107", "--enable-cors", "--cluster-name=my-cluster", "--enable-search-analytics", "--analytics-dir=/data/analytics", "--analytics-flush-interval=60"]
+
+volumes:
+  typesense-data-1:
+  typesense-data-2:
+  typesense-data-3:

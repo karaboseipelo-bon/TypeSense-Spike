@@ -1,0 +1,195 @@
+# Typesense Data & Analytics Directories
+analytics1/
+analytics2/
+analytics3/
+data1/
+data2/
+data3/
+typesense-data/
+*.db
+*.sst
+*.log
+
+# RocksDB Files
+CURRENT
+IDENTITY
+LOCK
+MANIFEST-*
+OPTIONS-*
+*.ldb
+*.log
+LOG*
+
+# Docker & Container Files
+.docker/
+docker-compose.override.yml
+docker-compose.override.yaml
+.dockerignore
+
+# Environment & Configuration
+.env
+.env.local
+.env.production
+.env.staging
+*.local
+config.local.*
+nodes.local.json
+
+# Logs & Output
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.out
+test-results/
+performance-results/
+
+# Temporary Files
+tmp/
+temp/
+.tmp/
+.temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Backup Files
+*.bak
+*.backup
+*.old
+backups/
+snapshots/
+dumps/
+
+# IDE & Editor Files
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+*.sublime-*
+.atom/
+
+# OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# Runtime & Process Files
+*.pid
+*.seed
+*.pid.lock
+.npm
+.node_repl_history
+
+# Coverage & Testing
+coverage/
+.nyc_output
+.coverage
+junit.xml
+test-output/
+
+# Dependency Directories
+node_modules/
+vendor/
+.vendor/
+
+# Package Manager Files
+package-lock.json
+yarn.lock
+composer.lock
+
+# SSL/TLS Certificates
+*.pem
+*.key
+*.crt
+*.cert
+*.p12
+*.pfx
+ssl/
+certs/
+
+# Secrets & API Keys
+secrets/
+.secrets
+api-keys.txt
+*.secret
+
+# Build & Distribution
+dist/
+build/
+out/
+target/
+
+# Monitoring & Metrics
+metrics/
+monitoring/
+grafana-data/
+prometheus-data/
+
+# Performance Test Results
+performance-*.json
+load-test-*.html
+benchmark-*.txt
+
+# Docker Volumes (if using named volumes)
+typesense_data/
+typesense_analytics/
+
+# Git specific
+*.orig
+*.rej
+
+# Terraform (if used for infrastructure)
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Kubernetes (if used)
+*.kubeconfig
+kube-config
+
+# Documentation Build
+docs/_build/
+site/
+
+# Docusaurus
+website/node_modules/
+website/build/
+website/.docusaurus/
+website/.cache/
+
+# Local shell scripts (if sensitive)
+*.local.sh
+run-local.sh
+deploy-local.sh
+
+# Mac specific (additional)
+.DocumentRevisions-V100
+.fseventsd
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows specific
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
